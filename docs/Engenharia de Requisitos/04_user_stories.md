@@ -1,246 +1,367 @@
 
 # Histórias de Usuário
 
-## 1. Objetivo
-
-Este documento apresenta as Histórias de Usuário do projeto **Supermercado Leve Mais**, descrevendo as necessidades dos usuários do sistema sob a perspectiva de negócio.
-
-As histórias seguem o padrão:
-
-> **Como** *[tipo de usuário]*, **quero** *[funcionalidade]*, **para** *[benefício]*.
-
-Cada história possui critérios de aceitação que servirão como referência para validação das funcionalidades durante o desenvolvimento.
+| **Projeto** | Supermercado Leve Mais |
+|-------------|------------------------|
+| **Versão** | 2.0 |
+| **Data** | Dezembro/2026 |
+| **Autor** | Lívia |
+| **Status** | Em desenvolvimento |
 
 ---
 
-# 2. Histórias de Usuário
+# Histórico de Versões
 
-## Épico 1 — Gestão de Clientes
-
-### US001 — Cadastrar Cliente
-
-**Como** gerente,
-
-**Quero** cadastrar novos clientes,
-
-**Para** que eles possam realizar compras e participar de programas de fidelidade.
-
-### Critérios de Aceitação
-
-- O CPF deve ser único.
-- O nome é obrigatório.
-- O cliente inicia como ativo.
-- O sistema deve informar quando o cadastro for concluído.
+| Versão | Descrição |
+|---------|-----------|
+| 1.0 | Documento inicial. |
+| 2.0 | Revisão completa das histórias de usuário, organização por épicos, inclusão de Story Points, critérios de aceitação e priorização. |
 
 ---
 
-### US002 — Atualizar Cliente
+# 1. Objetivo
 
-**Como** gerente,
+Este documento descreve as funcionalidades do sistema sob a perspectiva dos usuários de negócio.
 
-**Quero** atualizar os dados dos clientes,
-
-**Para** manter as informações sempre corretas.
-
-### Critérios de Aceitação
-
-- Apenas clientes existentes podem ser alterados.
-- O CPF não poderá ser duplicado.
-- Todas as alterações deverão ser persistidas no banco.
+As histórias de usuário complementam os requisitos funcionais e servirão como base para o planejamento das entregas e para a validação das funcionalidades desenvolvidas.
 
 ---
 
-# Épico 2 — Gestão de Produtos
+# 2. Escala de Story Points
 
-### US003 — Cadastrar Produto
+Será utilizada a sequência de Fibonacci para estimativa de esforço.
 
-**Como** gerente,
+| Pontos | Complexidade |
+|---------|--------------|
+| 1 | Muito baixa |
+| 2 | Baixa |
+| 3 | Média |
+| 5 | Média/Alta |
+| 8 | Alta |
+| 13 | Muito Alta |
 
-**Quero** cadastrar novos produtos,
+---
+
+# 3. Priorização (MoSCoW)
+
+| Sigla | Significado |
+|--------|-------------|
+| Must | Obrigatório |
+| Should | Importante |
+| Could | Desejável |
+| Won't | Fora da versão atual |
+
+---
+
+# Épico 1 — Cadastros
+
+## US001 – Cadastrar Cliente
+
+**Como** gerente
+
+**Quero** cadastrar clientes
+
+**Para** que eles possam realizar compras e participar das análises comerciais.
+
+**Critérios de Aceitação**
+
+- CPF deve ser único.
+- Nome é obrigatório.
+- Cliente inicia como ativo.
+
+**Prioridade:** Must
+
+**Story Points:** 3
+
+---
+
+## US002 – Cadastrar Funcionário
+
+**Como** gerente
+
+**Quero** cadastrar funcionários
+
+**Para** controlar os responsáveis pelas vendas.
+
+**Critérios de Aceitação**
+
+- Funcionário deve possuir cargo.
+- Funcionário deve estar vinculado a uma loja.
+
+**Prioridade:** Must
+
+**Story Points:** 3
+
+---
+
+## US003 – Cadastrar Produto
+
+**Como** gerente
+
+**Quero** cadastrar produtos
 
 **Para** disponibilizá-los para venda.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
-- Todo produto deve possuir categoria.
-- Todo produto deve possuir fornecedor principal.
-- O preço de venda deve ser maior que zero.
-- O produto inicia como ativo.
+- Produto deve possuir categoria.
+- Produto deve possuir fornecedor.
+- Produto deve possuir marca.
+- Produto deve possuir fabricante.
+- Produto deve possuir unidade de medida.
 
----
+**Prioridade:** Must
 
-### US004 — Atualizar Produto
-
-**Como** gerente,
-
-**Quero** alterar informações do produto,
-
-**Para** manter o cadastro atualizado.
-
-### Critérios de Aceitação
-
-- Apenas produtos cadastrados poderão ser alterados.
-- Alterações deverão ser registradas no banco.
+**Story Points:** 5
 
 ---
 
-# Épico 3 — Compras
+## US004 – Cadastrar Promoção
 
-### US005 — Registrar Compra
+**Como** gerente
 
-**Como** comprador,
+**Quero** cadastrar promoções
 
-**Quero** registrar compras junto aos fornecedores,
+**Para** incentivar as vendas.
+
+**Critérios de Aceitação**
+
+- Deve possuir data de início.
+- Deve possuir data de fim.
+- Deve possuir percentual ou valor de desconto.
+
+**Prioridade:** Should
+
+**Story Points:** 5
+
+---
+
+# Épico 2 — Compras
+
+## US005 – Registrar Compra
+
+**Como** comprador
+
+**Quero** registrar compras
 
 **Para** abastecer o estoque da loja.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
-- A compra deve possuir ao menos um item.
-- O fornecedor deve existir.
-- O estoque deve ser atualizado após a confirmação da compra.
+- Compra deve possuir fornecedor.
+- Compra deve possuir pelo menos um item.
+- Estoque deve ser atualizado automaticamente.
 
----
+**Prioridade:** Must
 
-# Épico 4 — Vendas
-
-### US006 — Registrar Venda
-
-**Como** caixa,
-
-**Quero** registrar uma venda,
-
-**Para** concluir a compra do cliente.
-
-### Critérios de Aceitação
-
-- A venda deve possuir pelo menos um item.
-- O estoque deve ser reduzido automaticamente.
-- O sistema deve calcular o valor total da venda.
-- O pagamento deve ser informado.
+**Story Points:** 5
 
 ---
 
-### US007 — Aplicar Desconto
+# Épico 3 — Vendas
 
-**Como** caixa,
+## US006 – Registrar Venda
 
-**Quero** aplicar descontos autorizados,
+**Como** caixa
 
-**Para** conceder benefícios aos clientes.
+**Quero** registrar vendas
 
-### Critérios de Aceitação
+**Para** concluir o atendimento ao cliente.
 
-- O desconto não pode exceder o limite definido pela empresa.
-- O valor final deve ser recalculado automaticamente.
+**Critérios de Aceitação**
+
+- Venda deve possuir ao menos um item.
+- Estoque deve ser atualizado.
+- Valor total deve ser calculado automaticamente.
+- Deve ser registrada a forma de pagamento.
+
+**Prioridade:** Must
+
+**Story Points:** 8
 
 ---
 
-# Épico 5 — Estoque
+## US007 – Aplicar Promoção
 
-### US008 — Consultar Estoque
+**Como** caixa
 
-**Como** estoquista,
+**Quero** aplicar promoções válidas
 
-**Quero** consultar o estoque disponível,
+**Para** conceder descontos aos clientes.
+
+**Critérios de Aceitação**
+
+- Promoção deve estar vigente.
+- O desconto deve ser aplicado automaticamente.
+
+**Prioridade:** Should
+
+**Story Points:** 5
+
+---
+
+# Épico 4 — Estoque
+
+## US008 – Consultar Estoque
+
+**Como** estoquista
+
+**Quero** consultar o estoque
 
 **Para** controlar a disponibilidade dos produtos.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
-- O saldo deve ser exibido em tempo real.
-- O sistema deve indicar quando o estoque estiver abaixo do mínimo.
+- Exibir saldo atual.
+- Informar estoque mínimo.
+- Destacar produtos críticos.
+
+**Prioridade:** Must
+
+**Story Points:** 3
 
 ---
 
-### US009 — Registrar Movimentação
+## US009 – Registrar Movimentação de Estoque
 
-**Como** estoquista,
+**Como** estoquista
 
-**Quero** registrar movimentações de estoque,
+**Quero** registrar entradas e saídas
 
-**Para** manter o controle das entradas e saídas.
+**Para** manter o histórico de movimentações.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
 - Toda movimentação deve possuir data.
-- Deve ser registrado o tipo da movimentação.
-- O responsável deve ser identificado.
+- Deve ser informado o tipo da movimentação.
+- O saldo deve ser atualizado.
+
+**Prioridade:** Must
+
+**Story Points:** 5
 
 ---
 
-# Épico 6 — Business Intelligence
+# Épico 5 — Business Intelligence
 
-### US010 — Consultar Indicadores
+## US010 – Consultar Dashboard Executivo
 
-**Como** gerente,
+**Como** gerente
 
-**Quero** visualizar indicadores estratégicos,
+**Quero** visualizar indicadores estratégicos
 
-**Para** apoiar a tomada de decisões.
+**Para** apoiar a tomada de decisão.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
 O dashboard deverá apresentar:
 
 - Receita Total;
-- Lucro Total;
+- Lucro;
 - Ticket Médio;
-- Margem de Lucro;
+- Margem;
 - Evolução das Vendas;
-- Produtos Mais Vendidos;
-- Clientes com Maior Faturamento;
-- Ranking de Funcionários;
 - Ranking de Lojas.
+
+**Prioridade:** Must
+
+**Story Points:** 8
 
 ---
 
-### US011 — Analisar Desempenho Comercial
+## US011 – Consultar Dashboard Comercial
 
-**Como** analista de BI,
+**Como** analista de BI
 
-**Quero** analisar o desempenho das vendas,
+**Quero** analisar o desempenho comercial
 
 **Para** identificar oportunidades de melhoria.
 
-### Critérios de Aceitação
+**Critérios de Aceitação**
 
-- Os dados deverão ser provenientes do Data Warehouse.
-- Os indicadores deverão permitir filtros por período, loja e categoria.
-- Os resultados deverão ser atualizados após a execução do processo ETL.
+O dashboard deverá permitir análises por:
 
----
+- Produto;
+- Categoria;
+- Departamento;
+- Marca;
+- Fabricante;
+- Fornecedor.
 
-# 3. Backlog Inicial do Produto
+**Prioridade:** Should
 
-| ID | História | Prioridade |
-|----|----------|------------|
-| US001 | Cadastrar Cliente | Alta |
-| US003 | Cadastrar Produto | Alta |
-| US005 | Registrar Compra | Alta |
-| US006 | Registrar Venda | Alta |
-| US008 | Consultar Estoque | Alta |
-| US010 | Consultar Indicadores | Média |
-| US011 | Analisar Desempenho Comercial | Média |
+**Story Points:** 8
 
 ---
 
-# 4. Definição de Pronto (Definition of Done)
+## US012 – Consultar Dashboard de Estoque
 
-Uma funcionalidade será considerada concluída quando:
+**Como** gerente
+
+**Quero** acompanhar o estoque
+
+**Para** reduzir perdas e rupturas.
+
+**Critérios de Aceitação**
+
+- Produtos críticos.
+- Giro de estoque.
+- Estoque por loja.
+- Estoque por departamento.
+
+**Prioridade:** Should
+
+**Story Points:** 5
+
+---
+
+# 4. Backlog Inicial do Produto
+
+| ID | História | Épico | Prioridade | Story Points |
+|----|----------|--------|------------|---------------|
+| US001 | Cadastrar Cliente | Cadastros | Must | 3 |
+| US002 | Cadastrar Funcionário | Cadastros | Must | 3 |
+| US003 | Cadastrar Produto | Cadastros | Must | 5 |
+| US004 | Cadastrar Promoção | Cadastros | Should | 5 |
+| US005 | Registrar Compra | Compras | Must | 5 |
+| US006 | Registrar Venda | Vendas | Must | 8 |
+| US007 | Aplicar Promoção | Vendas | Should | 5 |
+| US008 | Consultar Estoque | Estoque | Must | 3 |
+| US009 | Registrar Movimentação | Estoque | Must | 5 |
+| US010 | Dashboard Executivo | BI | Must | 8 |
+| US011 | Dashboard Comercial | BI | Should | 8 |
+| US012 | Dashboard Estoque | BI | Should | 5 |
+
+---
+
+# 5. Definição de Pronto (Definition of Done)
+
+Uma história será considerada concluída quando:
 
 - Atender aos requisitos funcionais;
 - Respeitar as regras de negócio;
-- Possuir validações adequadas;
+- Estiver implementada no banco de dados;
 - Estiver documentada;
-- For implementada no banco de dados quando aplicável;
-- Passar pelos testes definidos;
-- Estiver integrada ao restante do sistema.
+- Possuir consultas SQL para validação;
+- Estiver disponível para consumo pelo processo ETL;
+- Puder ser utilizada nos dashboards do Power BI.
 
 ---
 
-# 5. Considerações Finais
+# 6. Critérios Gerais de Aceitação
 
-As Histórias de Usuário representam a visão do negócio sob a perspectiva dos usuários finais.
+Todas as funcionalidades deverão:
 
-Elas complementam os Casos de Uso e servirão como base para a modelagem do banco de dados, implementação das funcionalidades e validação das entregas ao longo do projeto.
+- Garantir integridade dos dados.
+- Respeitar as chaves estrangeiras.
+- Manter histórico das operações quando aplicável.
+- Permitir análises históricas.
+- Ser compatíveis com o modelo dimensional do Data Warehouse.
+
+---
+
+# 7. Considerações Finais
+
+As histórias de usuário representam a visão funcional do sistema sob a perspectiva dos usuários de negócio e estabelecem a ligação entre os requisitos, os casos de uso e a futura implementação técnica.
+
+Este documento também servirá como referência para o planejamento das entregas, construção do banco de dados e desenvolvimento dos dashboards analíticos.

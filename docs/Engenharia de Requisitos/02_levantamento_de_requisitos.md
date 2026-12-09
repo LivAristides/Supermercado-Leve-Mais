@@ -1,161 +1,184 @@
 
 # Levantamento de Requisitos
 
-## 1. Objetivo
+| **Projeto** | Supermercado Leve Mais |
+|-------------|------------------------|
+| **Versão** | 2.0 |
+| **Data** | Dezembro/2026 |
+| **Autor** | Lívia |
+| **Status** | Em desenvolvimento |
 
-Este documento tem como objetivo identificar, organizar e documentar os requisitos funcionais, não funcionais, regras de negócio e requisitos analíticos do sistema de gestão do **Supermercado Leve Mais**.
+---
 
-As informações aqui descritas servirão como base para todas as etapas do projeto, incluindo:
+# Histórico de Versões
+
+| Versão | Descrição |
+|---------|-----------|
+| 1.0 | Documento inicial. |
+| 2.0 | Revisão completa do escopo e inclusão dos novos módulos de negócio. |
+
+---
+
+# 1. Objetivo
+
+Este documento apresenta os requisitos funcionais, não funcionais, regras de negócio e requisitos analíticos do projeto **Supermercado Leve Mais**.
+
+Seu objetivo é definir claramente todas as funcionalidades que deverão ser implementadas durante o desenvolvimento do sistema e servir de referência para:
 
 - Modelagem Conceitual;
-- Modelagem Lógica (DER);
-- Modelagem Física (SQL Server);
-- Desenvolvimento do banco de dados transacional (OLTP);
-- Construção do Data Warehouse (OLAP);
-- Processos ETL;
-- Desenvolvimento dos dashboards no Power BI.
+- Modelo Lógico (DER);
+- Modelo Físico;
+- Desenvolvimento do banco OLTP;
+- Construção do Data Warehouse;
+- Desenvolvimento dos Dashboards.
 
 ---
 
 # 2. Escopo Funcional
 
-O sistema deverá permitir o gerenciamento das principais operações do supermercado.
+O sistema será dividido em módulos para facilitar o desenvolvimento e a manutenção.
 
-Os módulos contemplados são:
+## Módulos
 
-- Cadastro de Clientes;
-- Cadastro de Funcionários;
-- Cadastro de Produtos;
-- Cadastro de Categorias;
-- Cadastro de Marcas;
-- Cadastro de Fornecedores;
-- Cadastro de Lojas;
-- Compras de Mercadorias;
-- Controle de Estoque;
-- Registro de Vendas;
-- Formas de Pagamento;
-- Business Intelligence.
+- Cadastros
+- Compras
+- Vendas
+- Estoque
+- Promoções
+- Business Intelligence
 
 ---
 
 # 3. Requisitos Funcionais
 
-## 3.1 Módulo de Clientes
+## 3.1 Módulo de Localização
 
 | Código | Requisito |
 |----------|-----------|
-| RF001 | Cadastrar clientes. |
-| RF002 | Consultar clientes. |
-| RF003 | Atualizar dados dos clientes. |
-| RF004 | Inativar clientes. |
+| RF001 | Cadastrar Estados. |
+| RF002 | Cadastrar Cidades. |
+| RF003 | Cadastrar Endereços. |
+| RF004 | Consultar informações geográficas. |
 
 ---
 
-## 3.2 Módulo de Produtos
+## 3.2 Módulo Organizacional
 
 | Código | Requisito |
 |----------|-----------|
-| RF005 | Cadastrar produtos. |
-| RF006 | Consultar produtos. |
-| RF007 | Atualizar informações dos produtos. |
-| RF008 | Inativar produtos. |
+| RF005 | Cadastrar Lojas. |
+| RF006 | Cadastrar Cargos. |
+| RF007 | Cadastrar Funcionários. |
 
 ---
 
-## 3.3 Módulo de Categorias
+## 3.3 Módulo Comercial
 
 | Código | Requisito |
 |----------|-----------|
-| RF009 | Cadastrar categorias de produtos. |
-| RF010 | Consultar categorias. |
-| RF011 | Atualizar categorias. |
+| RF008 | Cadastrar Departamentos. |
+| RF009 | Cadastrar Categorias. |
+| RF010 | Cadastrar Fabricantes. |
+| RF011 | Cadastrar Marcas. |
+| RF012 | Cadastrar Fornecedores. |
+| RF013 | Cadastrar Unidades de Medida. |
+| RF014 | Cadastrar Produtos. |
 
 ---
 
-## 3.4 Módulo de Marcas
+## 3.4 Módulo Clientes
 
 | Código | Requisito |
 |----------|-----------|
-| RF012 | Cadastrar marcas. |
-| RF013 | Consultar marcas. |
-| RF014 | Atualizar marcas. |
+| RF015 | Cadastrar Clientes. |
+| RF016 | Atualizar Clientes. |
+| RF017 | Consultar Clientes. |
+| RF018 | Inativar Clientes. |
 
 ---
 
-## 3.5 Módulo de Fornecedores
+## 3.5 Módulo Compras
 
 | Código | Requisito |
 |----------|-----------|
-| RF015 | Cadastrar fornecedores. |
-| RF016 | Consultar fornecedores. |
-| RF017 | Atualizar fornecedores. |
+| RF019 | Registrar Compras. |
+| RF020 | Registrar Itens da Compra. |
+| RF021 | Atualizar Estoque após Compra. |
 
 ---
 
-## 3.6 Módulo de Lojas
+## 3.6 Módulo Vendas
 
 | Código | Requisito |
 |----------|-----------|
-| RF018 | Cadastrar lojas. |
-| RF019 | Consultar lojas. |
-| RF020 | Atualizar dados das lojas. |
+| RF022 | Registrar Venda. |
+| RF023 | Registrar Itens da Venda. |
+| RF024 | Registrar Forma de Pagamento. |
+| RF025 | Aplicar Promoções. |
+| RF026 | Atualizar Estoque após Venda. |
 
 ---
 
-## 3.7 Módulo de Compras
+## 3.7 Módulo Estoque
 
 | Código | Requisito |
 |----------|-----------|
-| RF021 | Registrar compras de mercadorias. |
-| RF022 | Registrar os itens da compra. |
-| RF023 | Atualizar automaticamente o estoque após o recebimento da mercadoria. |
+| RF027 | Consultar Estoque. |
+| RF028 | Registrar Movimentações. |
+| RF029 | Identificar Produtos com Estoque Baixo. |
 
 ---
 
-## 3.8 Módulo de Vendas
+## 3.8 Módulo Promoções
 
 | Código | Requisito |
 |----------|-----------|
-| RF024 | Registrar vendas. |
-| RF025 | Registrar os itens vendidos. |
-| RF026 | Aplicar descontos quando permitido. |
-| RF027 | Registrar a forma de pagamento utilizada. |
-| RF028 | Atualizar automaticamente o estoque após a venda. |
+| RF030 | Cadastrar Promoções. |
+| RF031 | Associar Produtos às Promoções. |
+| RF032 | Controlar Vigência das Promoções. |
 
 ---
 
-## 3.9 Módulo de Estoque
+## 3.9 Módulo Business Intelligence
 
 | Código | Requisito |
 |----------|-----------|
-| RF029 | Consultar estoque atual. |
-| RF030 | Registrar movimentações de estoque. |
-| RF031 | Identificar produtos com estoque abaixo do mínimo. |
-
----
-
-## 3.10 Módulo de Business Intelligence
-
-| Código | Requisito |
-|----------|-----------|
-| RF032 | Disponibilizar os dados operacionais para o Data Warehouse. |
-| RF033 | Consolidar indicadores de vendas. |
-| RF034 | Permitir análises históricas das vendas. |
-| RF035 | Disponibilizar dados para dashboards desenvolvidos no Power BI. |
+| RF033 | Disponibilizar dados para ETL. |
+| RF034 | Alimentar o Data Warehouse. |
+| RF035 | Gerar indicadores gerenciais. |
+| RF036 | Disponibilizar dados para dashboards no Power BI. |
 
 ---
 
 # 4. Requisitos Não Funcionais
 
+## Plataforma
+
 | Código | Requisito |
 |----------|-----------|
-| RNF001 | O banco de dados deverá ser desenvolvido utilizando Microsoft SQL Server. |
-| RNF002 | O sistema deverá garantir integridade referencial entre todas as tabelas. |
-| RNF003 | O banco deverá seguir os princípios da modelagem relacional. |
-| RNF004 | O Data Warehouse deverá utilizar modelagem dimensional (Star Schema). |
-| RNF005 | Os dashboards serão desenvolvidos utilizando Microsoft Power BI. |
-| RNF006 | O código SQL deverá seguir boas práticas de organização e padronização. |
-| RNF007 | Os processos ETL deverão garantir consistência entre o banco operacional e o Data Warehouse. |
+| RNF001 | O banco deverá utilizar Microsoft SQL Server. |
+| RNF002 | O desenvolvimento SQL deverá utilizar T-SQL. |
+
+---
+
+## Qualidade
+
+| Código | Requisito |
+|----------|-----------|
+| RNF003 | O banco deverá seguir a Terceira Forma Normal (3FN). |
+| RNF004 | Todas as tabelas deverão possuir chave primária. |
+| RNF005 | A integridade referencial deverá ser garantida por chaves estrangeiras. |
+| RNF006 | Todas as consultas deverão seguir boas práticas de desempenho. |
+
+---
+
+## Business Intelligence
+
+| Código | Requisito |
+|----------|-----------|
+| RNF007 | O Data Warehouse deverá utilizar modelo estrela (Star Schema). |
+| RNF008 | Os processos ETL deverão garantir consistência entre OLTP e DW. |
+| RNF009 | Os dashboards deverão ser desenvolvidos em Power BI. |
 
 ---
 
@@ -163,68 +186,111 @@ Os módulos contemplados são:
 
 | Código | Regra |
 |----------|--------|
-| RN001 | Cada venda deverá possuir pelo menos um item. |
-| RN002 | Um produto pertence a apenas uma categoria. |
-| RN003 | Um produto possui um fornecedor principal. |
-| RN004 | O estoque deverá ser atualizado automaticamente após cada venda. |
-| RN005 | O estoque deverá ser atualizado automaticamente após cada compra. |
-| RN006 | Produtos inativos não poderão ser vendidos. |
-| RN007 | Um cliente poderá realizar diversas compras ao longo do tempo. |
-| RN008 | Cada venda será registrada em apenas uma loja. |
-| RN009 | Cada venda será realizada por apenas um funcionário. |
-| RN010 | Produtos com estoque insuficiente não poderão ser vendidos. |
+| RN001 | Cada cidade pertence a um único estado. |
+| RN002 | Cada endereço pertence a uma cidade. |
+| RN003 | Cada funcionário ocupa um cargo. |
+| RN004 | Cada loja possui um endereço. |
+| RN005 | Cada categoria pertence a um departamento. |
+| RN006 | Cada marca pertence a um fabricante. |
+| RN007 | Cada produto possui uma categoria. |
+| RN008 | Cada produto possui uma unidade de medida. |
+| RN009 | Cada produto possui um fornecedor principal. |
+| RN010 | Uma venda deve possuir pelo menos um item. |
+| RN011 | Uma compra deve possuir pelo menos um item. |
+| RN012 | Produtos sem estoque não podem ser vendidos. |
+| RN013 | O estoque deverá ser atualizado automaticamente após compras e vendas. |
+| RN014 | Promoções possuem data de início e fim. |
+| RN015 | Apenas promoções vigentes poderão ser aplicadas. |
 
 ---
 
-# 6. Requisitos Analíticos (Business Intelligence)
+# 6. Requisitos Analíticos
 
-Os dashboards deverão permitir responder às principais perguntas estratégicas da empresa.
+A solução deverá permitir responder às seguintes perguntas de negócio.
 
-| Código | Indicador |
-|----------|-----------|
-| RA001 | Receita por período. |
-| RA002 | Lucro por período. |
-| RA003 | Ticket médio das vendas. |
-| RA004 | Produtos mais vendidos. |
-| RA005 | Categorias mais rentáveis. |
-| RA006 | Clientes com maior faturamento. |
-| RA007 | Ranking de lojas por faturamento. |
-| RA008 | Ranking de funcionários por vendas realizadas. |
-| RA009 | Giro de estoque. |
-| RA010 | Evolução mensal das vendas. |
-| RA011 | Comparativo entre faturamento e lucro. |
-| RA012 | Produtos com baixo desempenho comercial. |
+## Comercial
+
+- Qual produto vende mais?
+- Qual categoria possui maior faturamento?
+- Qual fabricante gera maior lucro?
+- Qual marca possui maior participação nas vendas?
+
+---
+
+## Clientes
+
+- Quem são os melhores clientes?
+- Qual o ticket médio por cliente?
+- Qual cidade possui maior número de clientes?
+
+---
+
+## Financeiro
+
+- Receita mensal.
+- Lucro mensal.
+- Margem de lucro.
+- Evolução anual das vendas.
+
+---
+
+## Estoque
+
+- Giro de estoque.
+- Produtos parados.
+- Produtos abaixo do estoque mínimo.
+- Estoque por loja.
+
+---
+
+## Gestão
+
+- Ranking de lojas.
+- Ranking de funcionários.
+- Ranking de departamentos.
+- Ranking de categorias.
 
 ---
 
 # 7. Matriz de Rastreabilidade
 
-A matriz de rastreabilidade demonstra como cada requisito será atendido ao longo do projeto.
-
-| Requisito | Entidades Relacionadas | Data Warehouse | Dashboard |
-|------------|------------------------|----------------|-----------|
-| RF024 | Venda, ItemVenda | FatoVendas | Executivo |
-| RF029 | Estoque, Produto | DimProduto | Estoque |
-| RA004 | Produto | DimProduto | Comercial |
-| RA006 | Cliente | DimCliente | Clientes |
-| RA007 | Loja | DimLoja | Executivo |
-| RA008 | Funcionário | DimFuncionario | Funcionários |
+| Requisito | Entidade | Dashboard |
+|------------|-----------|-----------|
+| RF014 | Produto | Comercial |
+| RF022 | Venda | Executivo |
+| RF027 | Estoque | Estoque |
+| RF030 | Promoção | Comercial |
+| RF035 | FatoVendas | Executivo |
 
 ---
 
-# 8. Considerações Finais
+# 8. Critérios de Aceitação
 
-Este documento representa a base para o desenvolvimento do projeto **Supermercado Leve Mais**.
+Todos os requisitos serão considerados implementados quando:
 
-Todos os requisitos definidos servirão como referência para as próximas etapas do projeto, incluindo:
+- A funcionalidade estiver disponível no banco de dados.
+- As regras de negócio forem respeitadas.
+- Os dados estiverem disponíveis para o Data Warehouse.
+- Os indicadores puderem ser visualizados no Power BI.
+- A documentação correspondente estiver concluída.
+
+---
+
+# 9. Próximos Artefatos
+
+Este documento servirá como base para:
 
 - Casos de Uso;
 - Histórias de Usuário;
 - Modelo Conceitual;
-- Diagrama Entidade-Relacionamento (DER);
-- Modelagem Física no SQL Server;
-- Construção do Data Warehouse;
-- Desenvolvimento dos processos ETL;
-- Criação dos dashboards analíticos no Power BI.
+- Modelo Lógico (DER);
+- Modelo Físico;
+- Desenvolvimento do Banco de Dados.
 
-A documentação será evoluída de forma incremental durante o desenvolvimento do projeto, garantindo rastreabilidade entre os requisitos de negócio e as soluções implementadas.
+---
+
+# Considerações Finais
+
+O levantamento de requisitos estabelece a base funcional do projeto **Supermercado Leve Mais**, garantindo que todas as etapas posteriores sejam desenvolvidas de forma consistente e alinhadas às necessidades do negócio.
+
+A organização por módulos facilita a rastreabilidade dos requisitos, a evolução do sistema e a construção das soluções analíticas previstas para o projeto.

@@ -1,108 +1,213 @@
 
 # Modelo Conceitual
 
-## 1. Objetivo
+| **Projeto** | Supermercado Leve Mais |
+|-------------|------------------------|
+| **Versão** | 2.0 |
+| **Data** | Dezembro/2026 |
+| **Autor** | Lívia |
+| **Status** | Em desenvolvimento |
+
+---
+
+# Histórico de Versões
+
+| Versão | Descrição |
+|---------|-----------|
+| 1.0 | Modelo conceitual inicial. |
+| 2.0 | Revisão completa do domínio de negócio, inclusão de novas entidades e reorganização dos relacionamentos. |
+
+---
+
+# 1. Objetivo
 
 Este documento apresenta o Modelo Conceitual do projeto **Supermercado Leve Mais**.
 
-O objetivo do modelo conceitual é representar as entidades do domínio de negócio, seus atributos principais e os relacionamentos existentes entre elas, sem considerar aspectos físicos de implementação, como tipos de dados, índices ou restrições do banco de dados.
+O modelo conceitual descreve as principais entidades do domínio de negócio e os relacionamentos existentes entre elas, sem considerar detalhes técnicos de implementação, como tipos de dados, índices ou estruturas físicas do banco de dados.
 
-Este modelo servirá como base para a elaboração do Modelo Lógico (DER) e, posteriormente, do Modelo Físico no SQL Server.
-
----
-
-# 2. Entidades do Domínio
-
-Após o levantamento de requisitos, foram identificadas as seguintes entidades principais.
-
-| Entidade | Descrição |
-|-----------|-----------|
-| Cliente | Pessoa responsável pelas compras realizadas no supermercado. |
-| Funcionário | Colaborador responsável pelas operações da loja. |
-| Loja | Unidade física da rede Leve Mais. |
-| Categoria | Classificação dos produtos comercializados. |
-| Marca | Fabricante ou marca comercial do produto. |
-| Fornecedor | Empresa responsável pelo fornecimento dos produtos. |
-| Produto | Item comercializado pelo supermercado. |
-| Compra | Registro das compras realizadas junto aos fornecedores. |
-| ItemCompra | Produtos pertencentes a uma compra. |
-| Venda | Registro das vendas realizadas aos clientes. |
-| ItemVenda | Produtos vendidos em uma venda. |
-| Estoque | Quantidade disponível de cada produto em cada loja. |
-| Movimentação de Estoque | Histórico de entradas e saídas de produtos. |
-| Forma de Pagamento | Meio utilizado pelo cliente para pagamento da compra. |
+Seu objetivo é fornecer uma visão de alto nível que servirá de base para a construção do Modelo Lógico (DER) e do Modelo Físico.
 
 ---
 
-# 3. Relacionamentos
+# 2. Visão Geral do Domínio
 
-Os principais relacionamentos identificados são:
+O sistema foi dividido em cinco grandes áreas de negócio:
 
-- Um cliente pode realizar várias vendas.
-- Uma venda pertence a apenas um cliente.
-- Uma venda é registrada por um funcionário.
-- Um funcionário pode registrar diversas vendas.
-- Uma venda ocorre em apenas uma loja.
-- Uma loja realiza diversas vendas.
-- Uma venda possui um ou mais itens.
-- Um item de venda referencia exatamente um produto.
-- Um produto pertence a uma categoria.
+- Estrutura Organizacional;
+- Localização;
+- Cadastros Comerciais;
+- Operações;
+- Business Intelligence.
+
+---
+
+# 3. Entidades do Domínio
+
+## 3.1 Estrutura Organizacional
+
+- Loja
+- Funcionário
+- Cargo
+
+---
+
+## 3.2 Localização
+
+- Estado
+- Cidade
+- Endereço
+
+---
+
+## 3.3 Cadastros Comerciais
+
+- Cliente
+- Departamento
+- Categoria
+- Fabricante
+- Marca
+- Fornecedor
+- Unidade de Medida
+- Produto
+- Forma de Pagamento
+- Promoção
+
+---
+
+## 3.4 Operações
+
+- Compra
+- ItemCompra
+- Venda
+- ItemVenda
+- Estoque
+- Movimentação de Estoque
+
+---
+
+# 4. Relacionamentos
+
+## Estrutura Organizacional
+
+- Uma loja possui diversos funcionários.
+- Um funcionário ocupa um único cargo.
+- Um cargo pode ser ocupado por vários funcionários.
+
+---
+
+## Localização
+
+- Um estado possui várias cidades.
+- Uma cidade possui vários endereços.
+- Um endereço pode estar associado a uma loja, cliente ou fornecedor.
+
+---
+
+## Comercial
+
+- Um departamento possui diversas categorias.
 - Uma categoria possui diversos produtos.
-- Um produto pertence a uma marca.
+- Um fabricante possui diversas marcas.
 - Uma marca possui diversos produtos.
 - Um fornecedor fornece diversos produtos.
-- Um produto possui um fornecedor principal.
-- Uma compra é realizada para um fornecedor.
-- Uma compra possui vários itens.
-- Cada item de compra referencia um produto.
-- Cada loja possui controle próprio de estoque.
-- Um produto pode existir no estoque de diversas lojas.
-- Toda movimentação de estoque está vinculada a um produto e a uma loja.
+- Um produto possui uma unidade de medida.
 
 ---
 
-# 4. Cardinalidades
+## Compras
+
+- Um fornecedor realiza diversas compras.
+- Uma compra possui vários itens.
+- Cada item de compra representa um produto.
+
+---
+
+## Vendas
+
+- Um cliente realiza diversas vendas.
+- Uma venda é registrada por um funcionário.
+- Uma venda ocorre em uma loja.
+- Uma venda possui vários itens.
+- Cada item representa um produto.
+- Uma venda utiliza uma forma de pagamento.
+
+---
+
+## Estoque
+
+- Cada loja possui seu próprio estoque.
+- Um produto pode existir em diversas lojas.
+- Toda movimentação de estoque referencia um produto.
+- Toda movimentação de estoque referencia uma loja.
+
+---
+
+## Promoções
+
+- Uma promoção pode ser aplicada a vários produtos ao longo de sua vigência.
+- Um produto pode participar de diferentes promoções em períodos distintos.
+
+---
+
+# 5. Cardinalidades
 
 | Relacionamento | Cardinalidade |
 |----------------|---------------|
+| Estado → Cidade | 1:N |
+| Cidade → Endereço | 1:N |
+| Loja → Funcionário | 1:N |
+| Cargo → Funcionário | 1:N |
+| Departamento → Categoria | 1:N |
+| Categoria → Produto | 1:N |
+| Fabricante → Marca | 1:N |
+| Marca → Produto | 1:N |
+| Fornecedor → Produto | 1:N |
+| Unidade de Medida → Produto | 1:N |
 | Cliente → Venda | 1:N |
 | Funcionário → Venda | 1:N |
 | Loja → Venda | 1:N |
 | Venda → ItemVenda | 1:N |
 | Produto → ItemVenda | 1:N |
-| Categoria → Produto | 1:N |
-| Marca → Produto | 1:N |
-| Fornecedor → Produto | 1:N |
 | Fornecedor → Compra | 1:N |
 | Compra → ItemCompra | 1:N |
 | Produto → ItemCompra | 1:N |
 | Loja → Estoque | 1:N |
 | Produto → Estoque | 1:N |
-| Produto → MovimentaçãoEstoque | 1:N |
-| Loja → MovimentaçãoEstoque | 1:N |
+| Loja → Movimentação de Estoque | 1:N |
+| Produto → Movimentação de Estoque | 1:N |
 
 ---
 
-# 5. Diagrama Conceitual
+# 6. Diagrama Conceitual
 
 ```mermaid
 erDiagram
 
-CLIENTE ||--o{ VENDA : realiza
+ESTADO ||--o{ CIDADE : possui
 
-FUNCIONARIO ||--o{ VENDA : registra
+CIDADE ||--o{ ENDERECO : possui
 
-LOJA ||--o{ VENDA : realiza
+ENDERECO ||--o{ CLIENTE : endereco
 
-VENDA ||--|{ ITEM_VENDA : possui
+ENDERECO ||--o{ FORNECEDOR : endereco
 
-PRODUTO ||--o{ ITEM_VENDA : vendido
+ENDERECO ||--o{ LOJA : endereco
+
+CARGO ||--o{ FUNCIONARIO : ocupa
+
+LOJA ||--o{ FUNCIONARIO : possui
+
+DEPARTAMENTO ||--o{ CATEGORIA : contem
 
 CATEGORIA ||--o{ PRODUTO : classifica
+
+FABRICANTE ||--o{ MARCA : possui
 
 MARCA ||--o{ PRODUTO : identifica
 
 FORNECEDOR ||--o{ PRODUTO : fornece
+
+UNIDADE_MEDIDA ||--o{ PRODUTO : utiliza
 
 FORNECEDOR ||--o{ COMPRA : recebe
 
@@ -110,43 +215,83 @@ COMPRA ||--|{ ITEM_COMPRA : possui
 
 PRODUTO ||--o{ ITEM_COMPRA : comprado
 
-LOJA ||--o{ ESTOQUE : possui
+CLIENTE ||--o{ VENDA : realiza
 
-PRODUTO ||--o{ ESTOQUE : controla
+FUNCIONARIO ||--o{ VENDA : registra
+
+LOJA ||--o{ VENDA : realiza
+
+FORMA_PAGAMENTO ||--o{ VENDA : utilizada
+
+VENDA ||--|{ ITEM_VENDA : possui
+
+PRODUTO ||--o{ ITEM_VENDA : vendido
+
+LOJA ||--o{ ESTOQUE : controla
+
+PRODUTO ||--o{ ESTOQUE : armazenado
 
 LOJA ||--o{ MOVIMENTACAO_ESTOQUE : registra
 
 PRODUTO ||--o{ MOVIMENTACAO_ESTOQUE : movimenta
 
-FORMA_PAGAMENTO ||--o{ VENDA : utilizada
+PROMOCAO }o--o{ PRODUTO : aplica
 ```
 
 ---
 
-# 6. Premissas de Modelagem
+# 7. Premissas de Modelagem
 
-Durante a elaboração do modelo conceitual foram adotadas as seguintes premissas:
+Durante a modelagem conceitual foram adotadas as seguintes premissas:
 
 - Cada produto pertence a apenas uma categoria.
-- Cada produto possui apenas uma marca.
-- Cada produto possui um fornecedor principal.
-- Uma venda pode conter vários produtos.
-- Um produto pode aparecer em diversas vendas.
-- O estoque será controlado por loja.
-- Toda movimentação de estoque deverá possuir histórico.
-- Uma venda deverá possuir obrigatoriamente uma forma de pagamento.
+- Cada categoria pertence a apenas um departamento.
+- Cada marca pertence a um único fabricante.
+- Cada funcionário pertence a uma única loja.
+- Cada funcionário ocupa apenas um cargo.
+- O estoque é controlado individualmente por loja.
+- Produtos podem participar de diferentes promoções ao longo do tempo.
+- Toda venda deverá possuir pelo menos um item.
+- Toda compra deverá possuir pelo menos um item.
+- Toda movimentação de estoque deverá permanecer registrada para fins de auditoria.
 
 ---
 
-# 7. Considerações
+# 8. Considerações para Business Intelligence
 
-O Modelo Conceitual representa a visão de negócio do sistema, sem detalhes técnicos de implementação.
+A modelagem foi elaborada considerando sua futura utilização em um Data Warehouse.
 
-Na próxima etapa, esse modelo será refinado para um **Modelo Lógico (DER)**, no qual serão definidos:
+As entidades operacionais servirão de origem para a construção das dimensões e tabelas fato, permitindo análises por:
 
-- Chaves Primárias (PK);
-- Chaves Estrangeiras (FK);
-- Atributos de cada entidade;
-- Relacionamentos detalhados;
-- Normalização;
-- Estrutura que será implementada no SQL Server.
+- Produto;
+- Categoria;
+- Departamento;
+- Fabricante;
+- Marca;
+- Fornecedor;
+- Loja;
+- Cidade;
+- Estado;
+- Cliente;
+- Funcionário;
+- Tempo.
+
+---
+
+# 9. Próximas Etapas
+
+A partir deste modelo serão elaborados:
+
+- Dicionário de Dados;
+- Modelo Lógico (DER);
+- Modelo Físico;
+- Banco de Dados OLTP;
+- Modelo Dimensional (Star Schema).
+
+---
+
+# Considerações Finais
+
+O Modelo Conceitual representa a visão de negócio do sistema e estabelece a estrutura fundamental sobre a qual serão desenvolvidos o banco de dados relacional e o ambiente analítico.
+
+Sua principal função é garantir que todas as entidades e relacionamentos necessários ao funcionamento do Supermercado Leve Mais estejam devidamente identificados antes do início da implementação técnica.

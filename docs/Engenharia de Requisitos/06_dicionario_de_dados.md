@@ -1,258 +1,322 @@
 
 # Dicionário de Dados
 
-## 1. Objetivo
+| **Projeto** | Supermercado Leve Mais |
+|-------------|------------------------|
+| **Versão** | 2.0 |
+| **Data** | Dezembro/2026 |
+| **Autor** | Lívia |
+| **Status** | Em desenvolvimento |
 
-O Dicionário de Dados tem como objetivo documentar todas as entidades e atributos do sistema **Supermercado Leve Mais**, estabelecendo uma linguagem única entre analistas, desenvolvedores e usuários de negócio.
+---
 
-Este documento servirá como referência para:
+# Histórico de Versões
 
-- Modelagem Lógica (DER);
-- Modelagem Física;
-- Desenvolvimento do banco de dados;
-- Construção do Data Warehouse;
-- Desenvolvimento das consultas SQL.
+| Versão | Descrição |
+|---------|-----------|
+| 1.0 | Documento inicial. |
+| 2.0 | Revisão completa das entidades, padronização da nomenclatura e inclusão das novas entidades do domínio. |
+
+---
+
+# 1. Objetivo
+
+Este documento define todas as entidades que compõem o banco de dados do **Supermercado Leve Mais**, descrevendo seu propósito no domínio do negócio e os atributos que serão utilizados na implementação física.
+
+O dicionário de dados é a principal referência para a construção do Modelo Lógico (DER) e do Modelo Físico no SQL Server.
 
 ---
 
 # 2. Convenções
 
-Durante o projeto serão adotadas as seguintes convenções.
-
 ## Nomenclatura
+
+Serão adotadas as seguintes convenções:
 
 - Tabelas no singular.
 - Nomes em português.
-- Chaves primárias iniciando por **id_**.
-- Chaves estrangeiras utilizando o mesmo nome da PK correspondente.
+- Snake_case para nomes compostos.
+- Chaves primárias iniciadas por `id_`.
+- Chaves estrangeiras utilizando o mesmo nome da chave primária referenciada.
 
-Exemplo:
-
-```text
-Cliente
-Produto
-Venda
-```
-
----
-
-## Convenção de Colunas
+### Exemplo
 
 ```text
 id_cliente
 
-nome
+id_produto
 
 data_cadastro
 
 valor_total
-
-status
 ```
 
 ---
 
-## Status
+# 3. Estrutura das Entidades
 
-Sempre que possível será utilizado o campo:
+## 3.1 Estado
 
-```text
-status
-```
+### Objetivo
 
-Valores:
+Armazenar os estados brasileiros utilizados pelo sistema.
 
-- Ativo
-- Inativo
+### Relacionamentos
 
----
-
-# 3. Entidade Cliente
-
-## Descrição
-
-Armazena os clientes cadastrados no supermercado.
+- Um Estado possui várias Cidades.
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_cliente | Identificador único do cliente. |
-| nome | Nome completo. |
-| cpf | Documento do cliente. |
-| data_nascimento | Data de nascimento. |
-| telefone | Telefone principal. |
-| email | Endereço eletrônico. |
-| data_cadastro | Data do cadastro. |
-| status | Situação do cliente. |
+| id_estado | Identificador do estado. |
+| nome | Nome do estado. |
+| sigla | Sigla da UF. |
 
 ---
 
-# 4. Entidade Funcionário
+## 3.2 Cidade
 
-## Descrição
+### Objetivo
 
-Armazena os colaboradores do supermercado.
+Representar as cidades onde existem clientes, fornecedores e lojas.
+
+### Relacionamentos
+
+- Pertence a um Estado.
+- Possui vários Endereços.
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_funcionario | Identificador do funcionário. |
-| id_loja | Loja em que trabalha. |
-| nome | Nome completo. |
-| cargo | Cargo exercido. |
-| salario | Salário base. |
-| data_admissao | Data de admissão. |
-| status | Situação do funcionário. |
+| id_cidade | Identificador da cidade. |
+| id_estado | Estado ao qual pertence. |
+| nome | Nome da cidade. |
 
 ---
 
-# 5. Entidade Loja
+## 3.3 Endereço
 
-## Descrição
+### Objetivo
 
-Representa cada unidade da rede.
+Centralizar os endereços utilizados pelo sistema.
+
+### Relacionamentos
+
+- Pertence a uma Cidade.
+- Pode ser utilizado por Clientes, Fornecedores e Lojas.
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_loja | Identificador da loja. |
-| nome | Nome da loja. |
-| cidade | Cidade. |
-| estado | Estado. |
+| id_endereco | Identificador. |
+| id_cidade | Cidade. |
+| logradouro | Rua ou avenida. |
+| numero | Número. |
+| bairro | Bairro. |
+| cep | Código postal. |
+| complemento | Informação complementar. |
+
+---
+
+## 3.4 Loja
+
+### Objetivo
+
+Representar cada unidade da rede.
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_loja | Identificador. |
+| id_endereco | Endereço da loja. |
+| nome | Nome da unidade. |
 | data_abertura | Data de inauguração. |
 | status | Situação da loja. |
 
 ---
 
-# 6. Entidade Categoria
+## 3.5 Cargo
+
+### Objetivo
+
+Padronizar os cargos existentes na empresa.
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_categoria | Identificador da categoria. |
-| nome | Nome da categoria. |
-| descricao | Descrição da categoria. |
+| id_cargo | Identificador. |
+| nome | Nome do cargo. |
+| descricao | Descrição do cargo. |
 
 ---
 
-# 7. Entidade Marca
+## 3.6 Funcionário
+
+### Objetivo
+
+Registrar os colaboradores da empresa.
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_marca | Identificador da marca. |
-| nome | Nome da marca. |
-
----
-
-# 8. Entidade Fornecedor
-
-| Atributo | Descrição |
-|-----------|-----------|
-| id_fornecedor | Identificador do fornecedor. |
-| razao_social | Razão social. |
-| nome_fantasia | Nome fantasia. |
-| cnpj | CNPJ. |
-| telefone | Contato. |
-| email | Email. |
-| cidade | Cidade. |
-| estado | Estado. |
+| id_funcionario | Identificador. |
+| id_loja | Loja. |
+| id_cargo | Cargo. |
+| nome | Nome completo. |
+| cpf | CPF. |
+| salario | Salário base. |
+| data_admissao | Data de admissão. |
 | status | Situação. |
 
 ---
 
-# 9. Entidade Produto
+## 3.7 Cliente
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_produto | Identificador do produto. |
+| id_cliente | Identificador. |
+| id_endereco | Endereço. |
+| nome | Nome completo. |
+| cpf | Documento. |
+| data_nascimento | Data de nascimento. |
+| telefone | Contato. |
+| email | E-mail. |
+| data_cadastro | Data de cadastro. |
+| status | Situação. |
+
+---
+
+## 3.8 Departamento
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_departamento | Identificador. |
+| nome | Nome do departamento. |
+| descricao | Descrição. |
+
+---
+
+## 3.9 Categoria
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_categoria | Identificador. |
+| id_departamento | Departamento. |
+| nome | Nome da categoria. |
+| descricao | Descrição. |
+
+---
+
+## 3.10 Fabricante
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_fabricante | Identificador. |
+| nome | Nome do fabricante. |
+| cnpj | CNPJ (quando aplicável). |
+
+---
+
+## 3.11 Marca
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_marca | Identificador. |
+| id_fabricante | Fabricante. |
+| nome | Nome da marca. |
+
+---
+
+## 3.12 Unidade de Medida
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_unidade_medida | Identificador. |
+| sigla | Ex.: UN, KG, LT. |
+| descricao | Nome por extenso. |
+
+---
+
+## 3.13 Fornecedor
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_fornecedor | Identificador. |
+| id_endereco | Endereço. |
+| razao_social | Razão social. |
+| nome_fantasia | Nome fantasia. |
+| cnpj | CNPJ. |
+| telefone | Contato. |
+| email | E-mail. |
+| status | Situação. |
+
+---
+
+## 3.14 Produto
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_produto | Identificador. |
 | id_categoria | Categoria. |
 | id_marca | Marca. |
 | id_fornecedor | Fornecedor principal. |
+| id_unidade_medida | Unidade de medida. |
 | nome | Nome do produto. |
 | codigo_barras | Código EAN. |
-| unidade_medida | Unidade de venda. |
-| custo | Valor de compra. |
+| custo | Valor de custo. |
 | preco_venda | Valor de venda. |
 | estoque_minimo | Estoque mínimo. |
-| status | Situação do produto. |
+| status | Situação. |
 
 ---
 
-# 10. Entidade Compra
+## 3.15 Promoção
 
 | Atributo | Descrição |
 |-----------|-----------|
-| id_compra | Identificador da compra. |
-| id_fornecedor | Fornecedor. |
-| data_compra | Data da compra. |
-| valor_total | Valor total. |
-| status | Situação da compra. |
+| id_promocao | Identificador. |
+| nome | Nome da promoção. |
+| data_inicio | Início da vigência. |
+| data_fim | Fim da vigência. |
+| tipo_desconto | Percentual ou valor fixo. |
+| status | Situação. |
 
 ---
 
-# 11. Entidade ItemCompra
+## 3.16 Produto_Promoção
+
+### Entidade Associativa
+
+Responsável por relacionar produtos e promoções.
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_produto_promocao | Identificador. |
+| id_produto | Produto participante. |
+| id_promocao | Promoção vinculada. |
+| desconto | Valor ou percentual aplicado. |
+
+---
+
+## 3.17 Compra
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_compra | Identificador. |
+| id_fornecedor | Fornecedor. |
+| data_compra | Data. |
+| valor_total | Valor total. |
+| status | Situação. |
+
+---
+
+## 3.18 Item_Compra
 
 | Atributo | Descrição |
 |-----------|-----------|
 | id_item_compra | Identificador. |
-| id_compra | Compra relacionada. |
-| id_produto | Produto comprado. |
+| id_compra | Compra. |
+| id_produto | Produto. |
 | quantidade | Quantidade. |
 | valor_unitario | Valor unitário. |
 
 ---
 
-# 12. Entidade Venda
-
-| Atributo | Descrição |
-|-----------|-----------|
-| id_venda | Identificador. |
-| id_cliente | Cliente. |
-| id_funcionario | Funcionário responsável. |
-| id_loja | Loja. |
-| id_forma_pagamento | Forma de pagamento. |
-| data_venda | Data e hora da venda. |
-| desconto | Valor total de desconto. |
-| valor_total | Valor final da venda. |
-
----
-
-# 13. Entidade ItemVenda
-
-| Atributo | Descrição |
-|-----------|-----------|
-| id_item_venda | Identificador. |
-| id_venda | Venda. |
-| id_produto | Produto. |
-| quantidade | Quantidade vendida. |
-| valor_unitario | Valor unitário. |
-| desconto | Desconto aplicado ao item. |
-
----
-
-# 14. Entidade Estoque
-
-| Atributo | Descrição |
-|-----------|-----------|
-| id_estoque | Identificador. |
-| id_loja | Loja. |
-| id_produto | Produto. |
-| quantidade_atual | Saldo disponível. |
-| estoque_minimo | Estoque mínimo. |
-
----
-
-# 15. Entidade Movimentação de Estoque
-
-| Atributo | Descrição |
-|-----------|-----------|
-| id_movimentacao | Identificador. |
-| id_produto | Produto. |
-| id_loja | Loja. |
-| tipo_movimentacao | Entrada ou Saída. |
-| quantidade | Quantidade movimentada. |
-| data_movimentacao | Data da movimentação. |
-| observacao | Motivo da movimentação. |
-
----
-
-# 16. Entidade Forma de Pagamento
+## 3.19 Forma de Pagamento
 
 | Atributo | Descrição |
 |-----------|-----------|
@@ -261,8 +325,77 @@ Representa cada unidade da rede.
 
 ---
 
-# 17. Considerações
+## 3.20 Venda
 
-Este documento define o significado de cada entidade e atributo do sistema.
+| Atributo | Descrição |
+|-----------|-----------|
+| id_venda | Identificador. |
+| id_cliente | Cliente. |
+| id_funcionario | Funcionário responsável. |
+| id_loja | Loja. |
+| id_forma_pagamento | Forma de pagamento. |
+| data_venda | Data e hora. |
+| desconto | Valor total de descontos. |
+| valor_total | Valor final. |
 
-Ele será utilizado como referência para a elaboração do **Diagrama Entidade-Relacionamento (DER)** e para a implementação física do banco de dados no SQL Server.
+---
+
+## 3.21 Item_Venda
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_item_venda | Identificador. |
+| id_venda | Venda. |
+| id_produto | Produto. |
+| quantidade | Quantidade. |
+| valor_unitario | Valor unitário. |
+| desconto | Desconto aplicado ao item. |
+
+---
+
+## 3.22 Estoque
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_estoque | Identificador. |
+| id_loja | Loja. |
+| id_produto | Produto. |
+| quantidade_atual | Saldo disponível. |
+| estoque_minimo | Quantidade mínima recomendada. |
+
+---
+
+## 3.23 Movimentação_Estoque
+
+| Atributo | Descrição |
+|-----------|-----------|
+| id_movimentacao | Identificador. |
+| id_produto | Produto. |
+| id_loja | Loja. |
+| tipo_movimentacao | Entrada ou saída. |
+| quantidade | Quantidade movimentada. |
+| data_movimentacao | Data da operação. |
+| observacao | Motivo da movimentação. |
+
+---
+
+# 4. Considerações Gerais
+
+Todas as entidades foram definidas visando:
+
+- Normalização até a Terceira Forma Normal (3FN);
+- Integridade referencial;
+- Facilidade de manutenção;
+- Suporte à construção do Data Warehouse;
+- Flexibilidade para futuras evoluções do sistema.
+
+---
+
+# 5. Próximas Etapas
+
+Este documento servirá de base para:
+
+- Modelo Lógico (DER);
+- Modelo Físico;
+- Scripts SQL;
+- Construção do Banco OLTP.
